@@ -84,17 +84,24 @@ export default function Header() {
             <div style={{ position: 'relative' }}>
               <button
                 onClick={() => setLangOpen(!langOpen)}
-                style={{ display: 'flex', alignItems: 'center', padding: 0, border: 'none', background: 'none', cursor: 'pointer' }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 4,
+                  padding: '4px 10px',
+                  border: '1px solid #ddd',
+                  borderRadius: 6,
+                  background: '#fff',
+                  cursor: 'pointer',
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: 13,
+                  fontWeight: 500,
+                  color: '#2E2E2E',
+                }}
                 aria-label={t('header.languageSelectorAria')}
               >
-                <EditableImage
-                  section="header"
-                  contentKey="language-image"
-                  src="/images/english.jpg"
-                  alt={t('header.languageLabel')}
-                  style={{ height: 28, width: 'auto', objectFit: 'contain', display: 'block' }}
-                  wrapperStyle={{ display: 'inline-block' }}
-                />
+                <span>{t('header.languageLabel')}</span>
+                <span style={{ fontSize: 10, color: '#999' }}>▾</span>
               </button>
               {langOpen && (
                 <>

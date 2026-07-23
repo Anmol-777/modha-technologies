@@ -10,14 +10,14 @@ const initialContent = [
   { section: "home", key: "hero-tagline", value: "Empowering the hands that clothe the nation", type: "text", label: "Hero Tagline" },
   { section: "home", key: "hero-cta", value: "Explore the product", type: "text", label: "Hero CTA Button" },
   { section: "home", key: "hero-badge", value: "Modha Pedal", type: "text", label: "Hero Badge" },
-  { section: "home", key: "hero-image", value: "/images/machine.jpg", type: "image", label: "Hero Background Image" },
+  { section: "home", key: "hero-image", value: "/images/image12.jpg", type: "image", label: "Hero Background Image" },
 
   // Home - Features
   { section: "home", key: "features-heading", value: "Key Features", type: "text", label: "Features Section Heading" },
   { section: "home", key: "features-image", value: "/images/Group 106.jpg", type: "image", label: "Features Image" },
 
   // Home - Video
-  { section: "home", key: "video-heading", value: "Installation Video", type: "text", label: "Video Section Heading" },
+  { section: "home", key: "video-heading", value: "Watch The Impact", type: "text", label: "Video Section Heading" },
   { section: "home", key: "video-thumbnail", value: "/images/Group 9.jpg", type: "image", label: "Video Thumbnail" },
 
   // Home - Testimonials
@@ -25,8 +25,7 @@ const initialContent = [
 
   // Home - Awards
   { section: "home", key: "awards-heading", value: "Awards & Recognition", type: "text", label: "Awards Heading" },
-  { section: "home", key: "awards-image-1", value: "/images/Group 134.jpg", type: "image", label: "Award Image 1" },
-  { section: "home", key: "awards-image-2", value: "/images/Group 134.jpg", type: "image", label: "Award Image 2" },
+  { section: "home", key: "awards-image-1", value: "/images/awards.jpg", type: "image", label: "Award Image" },
 
   // Product
   { section: "product", key: "name", value: "Modha Pedal Operating Machine", type: "text", label: "Product Name" },
