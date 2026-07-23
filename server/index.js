@@ -106,7 +106,7 @@ const seedContent = [
   { section: "home", key: "hero-image", value: "/images/machine.jpg", type: "image", label: "Hero Background Image" },
   { section: "home", key: "features-heading", value: "Key Features", type: "text", label: "Features Section Heading" },
   { section: "home", key: "features-image", value: "/images/Group 106.jpg", type: "image", label: "Features Image" },
-  { section: "home", key: "video-heading", value: "Installation Video", type: "text", label: "Video Section Heading" },
+  { section: "home", key: "video-heading", value: "Watch The Impact", type: "text", label: "Video Section Heading" },
   { section: "home", key: "video-thumbnail", value: "/images/Group 9.jpg", type: "image", label: "Video Thumbnail" },
   { section: "home", key: "testimonials-heading", value: "Voices From The Loom", type: "text", label: "Testimonials Heading" },
   { section: "home", key: "testimonial-1-quote", value: "It has been really good. I've been using it for 6 months. It fits well into my workflow and has made the process simpler.", type: "text", label: "Testimonial 1 Quote" },
@@ -334,9 +334,7 @@ app.use("/api/content", (req, res, next) => {
   next();
 }, contentRoutes);
 
-app.use("/api/admin", adminRoutes);
-
-// Admin routes with DB fallback
+// Admin routes with DB fallback (defined BEFORE adminRoutes router to take priority)
 app.post("/api/admin/login", async (req, res) => {
   const { email, password } = req.body;
   if (!email || !password) {
@@ -385,6 +383,8 @@ app.post("/api/admin/seed-admin", async (_req, res) => {
   res.json({ message: "No DB — using env admin credentials", email: process.env.ADMIN_EMAIL || "admin@modha.com" });
 });
 
+app.use("/api/admin", adminRoutes);
+
 async function start() {
   const uri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/modha-technologies";
   try {
@@ -394,8 +394,8 @@ async function start() {
     console.warn("MongoDB unavailable — using in-memory fallback data:", error.message);
   }
 
-  app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on http://10.70.50.163:${PORT}`);
   });
 }
 

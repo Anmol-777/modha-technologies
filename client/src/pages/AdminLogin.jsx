@@ -21,7 +21,7 @@ export default function AdminLogin() {
       setAdmin(result.admin);
       navigate("/admin");
     } catch (err) {
-      setError(err.message);
+      setError(err.message === "Invalid credentials" ? "You've entered incorrect password" : "Something went wrong. Please try again.");
     } finally {
       setBusy(false);
     }

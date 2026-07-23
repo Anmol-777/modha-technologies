@@ -50,7 +50,7 @@ const seedContent = [
   { section: "home", key: "hero-image", value: "/images/machine.jpg", type: "image", label: "Hero Background Image" },
   { section: "home", key: "features-heading", value: "Key Features", type: "text", label: "Features Section Heading" },
   { section: "home", key: "features-image", value: "/images/Group 106.jpg", type: "image", label: "Features Image" },
-  { section: "home", key: "video-heading", value: "Installation Video", type: "text", label: "Video Section Heading" },
+  { section: "home", key: "video-heading", value: "Watch The Impact", type: "text", label: "Video Section Heading" },
   { section: "home", key: "video-thumbnail", value: "/images/Group 9.jpg", type: "image", label: "Video Thumbnail" },
   { section: "home", key: "testimonials-heading", value: "Voices From The Loom", type: "text", label: "Testimonials Heading" },
   { section: "home", key: "testimonial-1-quote", value: "It has been really good. I've been using it for 6 months. It fits well into my workflow and has made the process simpler.", type: "text", label: "Testimonial 1 Quote" },

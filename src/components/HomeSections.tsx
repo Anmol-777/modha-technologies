@@ -53,7 +53,7 @@ export function FeaturesSection() {
         </h2>
         <div className="mt-5 w-full rounded-[20px] overflow-hidden shadow-sm">
           <Image
-            src="/images/Group 106.jpg"
+            src="/images/key.jpg"
             alt="Key Features"
             width={1200}
             height={800}
@@ -70,21 +70,18 @@ export function VideoSection() {
     <section className="w-full bg-[#DDE8D3] py-8 md:py-14 lg:py-18">
       <div className="w-full px-5 md:px-12 lg:px-24 max-w-7xl mx-auto">
         <h2 className="font-heading text-[22px] md:text-[32px] lg:text-[40px] font-bold text-[#48663F] text-center mb-5">
-          Installation Video
+          Watch The Impact
         </h2>
-        <div className="relative w-full aspect-video rounded-[20px] overflow-hidden shadow-sm max-w-3xl mx-auto">
-          <Image src="/images/Group 9.jpg" alt="Installation video" fill className="object-cover" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <button
-              type="button"
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-md hover:scale-105 transition-transform"
-              aria-label="Play installation video"
-            >
-              <svg width="20" height="24" viewBox="0 0 24 24" fill="#48663F">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </button>
-          </div>
+        <div className="w-full rounded-[20px] overflow-hidden shadow-sm max-w-3xl mx-auto">
+          <video
+            src="/videos/video.mp4"
+            controls
+            muted
+            autoPlay
+            loop
+            playsInline
+            className="w-full aspect-video object-cover"
+          />
         </div>
       </div>
     </section>

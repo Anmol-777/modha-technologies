@@ -36,7 +36,7 @@ export function HeroSection() {
         contentId={heroImage?.id}
         section="home"
         contentKey="hero-image"
-        src={heroImage?.value || "/images/machine.jpg"}
+        src={heroImage?.value || "/images/image12.jpg"}
         alt={t('home.heroAlt')}
         style={{
           position: 'absolute',
@@ -219,7 +219,7 @@ export function FeaturesSection() {
             contentId={image?.id}
             section="home"
             contentKey="features-image"
-            src={image?.value || "/images/Group 106.jpg"}
+            src={image?.value || "/images/key.jpg"}
             alt={t('home.keyFeaturesAlt')}
             style={{ width: '100%', height: 'auto', display: 'block' }}
           />
@@ -234,7 +234,6 @@ export function VideoSection() {
   const content = useContent('home')
 
   const heading = content['video-heading'];
-  const thumbnail = content['video-thumbnail'];
 
   return (
     <section style={{
@@ -258,58 +257,34 @@ export function VideoSection() {
             <EditableText
               section="home"
               contentKey="video-heading"
-              value={t('home.installationVideo')}
+              value="Watch The Impact"
             >
-              {t('home.installationVideo')}
+              Watch The Impact
             </EditableText>
           )}
         </h2>
         <div style={{
-          position: 'relative',
           width: '100%',
-          aspectRatio: '16/9',
           borderRadius: 20,
           overflow: 'hidden',
           boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
           maxWidth: 800,
           margin: '0 auto',
         }}>
-          <EditableImage
-            contentId={thumbnail?.id}
-            section="home"
-            contentKey="video-thumbnail"
-            src={thumbnail?.value || "/images/Group 9.jpg"}
-            alt={t('home.installationVideoAlt')}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-            wrapperStyle={{ position: 'absolute', inset: 0 }}
-          />
-          <div style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
-            <button style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: 56,
-              height: 56,
-              borderRadius: '50%',
-              background: 'rgba(255,255,255,0.9)',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-              transition: 'transform 0.2s',
+          <video
+            src="/videos/video.mp4"
+            controls
+            muted
+            autoPlay
+            loop
+            playsInline
+            style={{
+              width: '100%',
+              display: 'block',
+              aspectRatio: '16/9',
+              objectFit: 'cover',
             }}
-              onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
-              onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
-              aria-label={t('home.playVideoAria')}
-            >
-              <svg width="20" height="24" viewBox="0 0 24 24" fill="#48663F">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-            </button>
-          </div>
+          />
         </div>
       </div>
     </section>
@@ -320,6 +295,7 @@ export function TestimonialsSection() {
   const { t } = useTranslation()
   const scrollRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [expanded, setExpanded] = useState({})
   const content = useContent('home')
 
   const heading = content['testimonials-heading'];
@@ -329,17 +305,17 @@ export function TestimonialsSection() {
       quoteKey: 'testimonial-1-quote',
       authorKey: 'testimonial-1-author',
       imageKey: 'testimonial-1-image',
-      quote: t('home.testimonial1Quote'),
+      quote: "It is really good. After I became disabled, Sivakumar Modha personally helped me by making a machine for me. It's been 3 years with no repairs, and it has given me a way to live independently again.",
       author: t('home.testimonial1Author'),
-      image: "/images/Property 1=Default.jpg",
+      image: "/images/woman.jpg",
     },
     {
       quoteKey: 'testimonial-2-quote',
       authorKey: 'testimonial-2-author',
       imageKey: 'testimonial-2-image',
-      quote: t('home.testimonial2Quote'),
+      quote: "It has been really good. I've been using it for 6 months, and it was easy to set up without any tutorial. It fits well into my workflow and has made the process simpler and more comfortable.",
       author: t('home.testimonial2Author'),
-      image: "/images/Property 1=Default-1.jpg",
+      image: "/images/man1.jpg",
     },
   ]
 
@@ -347,6 +323,17 @@ export function TestimonialsSection() {
     if (!scrollRef.current) return
     const idx = Math.round(scrollRef.current.scrollLeft / scrollRef.current.offsetWidth)
     setActiveIndex(idx)
+  }
+
+  function toggleExpand(i) {
+    setExpanded(prev => ({ ...prev, [i]: !prev[i] }))
+  }
+
+  function truncateText(text, lines) {
+    const words = text.split(' ')
+    const wordsPerLine = 10
+    const maxWords = wordsPerLine * lines
+    return words.length > maxWords ? words.slice(0, maxWords).join(' ') + '...' : text
   }
 
   return (
@@ -386,56 +373,55 @@ export function TestimonialsSection() {
           }}
           className="scrollbar-hide"
         >
-          {testimonials.map((tItem, i) => (
-            <div key={i} style={{
-              flex: '0 0 300px',
-              scrollSnapAlign: 'start',
-              borderRadius: 20,
-              background: '#fff',
-              border: '1px solid #f0f0f0',
-              boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
-              overflow: 'hidden',
-            }}>
-              <div style={{ position: 'relative', width: '100%', height: 160 }}>
-                <EditableImage
-                  section="home"
-                  contentKey={tItem.imageKey}
-                  src={tItem.image}
-                  alt=""
-                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-                  wrapperStyle={{ position: 'absolute', inset: 0 }}
-                />
-              </div>
-              <div style={{ padding: 16 }}>
-                <p style={{ fontSize: 14, color: '#2E2E2E', lineHeight: 1.6, marginBottom: 12 }}>
-                  &ldquo;<EditableText
+          {testimonials.map((tItem, i) => {
+            const isExpanded = expanded[i] || false
+            return (
+              <div key={i} style={{
+                flex: '0 0 300px',
+                scrollSnapAlign: 'start',
+                borderRadius: 20,
+                background: '#fff',
+                border: '1px solid #f0f0f0',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
+              }}>
+                <div style={{ width: '100%', height: 220, background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '20px 20px 0 0' }}>
+                  <EditableImage
                     section="home"
-                    contentKey={tItem.quoteKey}
-                    value={tItem.quote}
-                    tag="span"
-                  >{tItem.quote}</EditableText>&rdquo;
-                </p>
-                <EditableText
-                  section="home"
-                  contentKey={tItem.authorKey}
-                  value={tItem.author}
-                  tag="p"
-                  style={{ fontSize: 12, fontWeight: 600, color: '#48663F' }}
-                >
-                  {tItem.author}
-                </EditableText>
-                <EditableText
-                  section="home"
-                  contentKey="testimonial-read-more"
-                  value={t('home.readMore')}
-                  tag="button"
-                  style={{ marginTop: 8, fontSize: 12, fontWeight: 500, color: '#48663F', background: 'none', border: 'none', cursor: 'pointer' }}
-                >
-                  {t('home.readMore')}
-                </EditableText>
+                    contentKey={tItem.imageKey}
+                    src={tItem.image}
+                    alt=""
+                    style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#ffffff', display: 'block' }}
+                    wrapperStyle={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                  />
+                </div>
+                <div style={{
+                  padding: 16,
+                  transition: 'height 200ms ease',
+                }}>
+                  <p style={{ fontSize: 14, color: '#2E2E2E', lineHeight: 1.6, marginBottom: 12 }}>
+                    &ldquo;{isExpanded ? tItem.quote : truncateText(tItem.quote, 2)}&rdquo;
+                  </p>
+                  <p style={{ fontSize: 12, fontWeight: 600, color: '#48663F', marginBottom: 8 }}>
+                    {tItem.author}
+                  </p>
+                  <button
+                    onClick={() => toggleExpand(i)}
+                    style={{
+                      fontSize: 12,
+                      fontWeight: 500,
+                      color: '#48663F',
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: 0,
+                    }}
+                  >
+                    {isExpanded ? 'Read less \u2190' : 'Read more \u2192'}
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 16 }}>
           {testimonials.map((_, i) => (
@@ -457,17 +443,9 @@ export function TestimonialsSection() {
 
 export function AwardsSection() {
   const { t } = useTranslation()
-  const [active, setActive] = useState(0)
   const content = useContent('home')
 
   const heading = content['awards-heading'];
-  const award1 = content['awards-image-1'];
-  const award2 = content['awards-image-2'];
-
-  const awards = [
-    { title: t('home.award1Title'), image: award1?.value || "/images/Group 134.jpg", imageId: award1?.id, contentKey: 'awards-image-1' },
-    { title: t('home.award2Title'), image: award2?.value || "/images/Group 134.jpg", imageId: award2?.id, contentKey: 'awards-image-2' },
-  ]
 
   return (
     <section id="awards" style={{ width: '100%', background: '#fff', padding: '36px 20px' }}>
@@ -494,9 +472,7 @@ export function AwardsSection() {
           )}
         </h2>
         <div style={{
-          position: 'relative',
           width: '100%',
-          aspectRatio: '4/3',
           borderRadius: 20,
           overflow: 'hidden',
           boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
@@ -504,27 +480,12 @@ export function AwardsSection() {
           margin: '0 auto',
         }}>
           <EditableImage
-            contentId={awards[active]?.imageId}
             section="home"
-            contentKey={awards[active]?.contentKey}
-            src={awards[active]?.image}
-            alt={awards[active]?.title}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-            wrapperStyle={{ position: 'absolute', inset: 0 }}
+            contentKey="awards-image-1"
+            src="/images/awards.jpg"
+            alt={t('home.awardsAndRecognition')}
+            style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block', borderRadius: 20 }}
           />
-        </div>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 16 }}>
-          {awards.map((_, i) => (
-            <button key={i} onClick={() => setActive(i)} style={{
-              width: 8,
-              height: 8,
-              borderRadius: '50%',
-              background: i === active ? '#48663F' : '#d1d5db',
-              border: 'none',
-              cursor: 'pointer',
-              padding: 0,
-            }} />
-          ))}
         </div>
       </div>
     </section>
