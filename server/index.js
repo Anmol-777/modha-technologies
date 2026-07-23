@@ -2,8 +2,6 @@ import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
 import mongoose from "mongoose";
-import path from "path";
-import { fileURLToPath } from "url";
 import jwt from "jsonwebtoken";
 
 import Contact from "./models/Contact.js";
@@ -15,7 +13,6 @@ import contentRoutes from "./routes/content.js";
 
 dotenv.config();
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const JWT_SECRET = process.env.JWT_SECRET || "modha-jwt-secret-change-this-in-production";
 
 const app = express();
@@ -24,8 +21,6 @@ const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
 app.use(cors({ origin: CLIENT_URL }));
 app.use(express.json());
-
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 function isDBReady() {
   return mongoose.connection.readyState === 1;
