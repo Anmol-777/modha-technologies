@@ -341,8 +341,8 @@ app.post("/api/admin/login", async (req, res) => {
     return res.status(400).json({ message: "Email and password are required" });
   }
 
-  const adminEmail = process.env.ADMIN_EMAIL || "admin@modha.com";
-  const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+  const adminEmail = process.env.ADMIN_EMAIL || "modhatechnologies@gmail.com";
+  const adminPassword = process.env.ADMIN_PASSWORD || "modhatech@12345678";
 
   if (email === adminEmail && password === adminPassword) {
     const token = jwt.sign({ id: "dev-admin", email }, JWT_SECRET, { expiresIn: "7d" });
