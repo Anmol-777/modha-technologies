@@ -182,7 +182,8 @@ const seedContent = [
 async function getContentData() {
   if (isDBReady()) {
     try {
-      return await Content.find().sort({ section: 1, key: 1 }).lean();
+      const contents = await Content.find().sort({ section: 1, key: 1 }).lean();
+      if (contents.length) return contents;
     } catch {
       // fall through to seed
     }
